@@ -1,0 +1,29 @@
+[workspace]
+name = "visual-abstract"
+authors = ["Lukáš Adam <lukas.adam.cr@gmail.com>", "Yoav Ram <yoav@yoavram.com>"]
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "osx-64", "linux-64", "win-64"]
+version = "0.1.0"
+
+[dependencies]
+python = "3.12.*"
+pillow = "*"
+librsvg = "*"
+typst = ">=0.15"
+pymupdf = "*"
+
+[tasks]
+# Turtle re-identification pipeline (projects/turtle_re_id); needs ../turtle_re_id or TURTLE_DATA for the thumbnails
+turtle-thumbnails = { cmd = "python make_thumbnails.py", cwd = "projects/turtle_re_id" }
+turtle-svg = { cmd = "python make_visual_abstract.py", cwd = "projects/turtle_re_id" }
+turtle-figure = { cmd = "rsvg-convert -f pdf -o visual_abstract.pdf visual_abstract.svg", cwd = "projects/turtle_re_id", depends-on = ["turtle-svg"] }
+
+# AI-match poster (projects/ai_match)
+# poster: Typst, original layout; compiled with the fonts in resources/fonts only, so it is the same on every machine
+poster = "typst compile --root . --font-path resources/fonts --ignore-system-fonts projects/ai_match/poster.typ projects/ai_match/poster.pdf"
+# poster as SVG for final edits in Figma: text stays editable, justification off (re-justify in Figma if wanted)
+poster-svg = "typst compile --root . --font-path resources/fonts --ignore-system-fonts --input justify=false projects/ai_match/poster.typ projects/ai_match/poster_figma.pdf && python visual_abstract/tools/pdf_to_svg.py projects/ai_match/poster_figma.pdf projects/ai_match/poster.svg && rm projects/ai_match/poster_figma.pdf"
+
+# AI Kuchařka GitHub banner (projects/ai_kucharka); the PNG needs the Inter font (resources/fonts/inter) installed
+kucharka-svg = { cmd = "python make_banner.py", cwd = "projects/ai_kucharka" }
+kucharka-banner = { cmd = "rsvg-convert -f png -z 2 -o banner.png banner.svg", cwd = "projects/ai_kucharka", depends-on = ["kucharka-svg"] }
