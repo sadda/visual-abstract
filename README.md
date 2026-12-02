@@ -23,7 +23,7 @@ On Claude Code older than v2.1.275, add the marketplace first:
 
 This installs the plugin once for your account; `/visual-abstract` then works in every repository.
 
-The drawing tools (Python, Typst, librsvg) run in their own environment managed by [pixi](https://pixi.sh). If pixi is missing, Claude asks once and installs it into your home folder; no admin rights are needed. The first run then takes about a minute to set up the environment, later runs start immediately.
+The drawing tools (Python, Typst, librsvg) run in their own environment managed by [pixi](https://pixi.sh). If pixi is missing, Claude tells you how to install it; no admin rights are needed. The first run then takes about a minute to download the pinned packages from conda-forge, later runs start immediately. Nothing else is downloaded and no data leaves your machine.
 
 ## Use
 

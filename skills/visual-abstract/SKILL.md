@@ -12,11 +12,7 @@ Draw a graphical abstract (Python → SVG → PDF/PNG) or a poster (Typst → PD
 ## 1. Setup
 
 1. Find pixi: `pixi` if `command -v pixi` succeeds, otherwise `~/.pixi/bin/pixi` if it exists.
-2. If neither exists, tell the user that pixi is needed (one binary in `~/.pixi`, no admin rights) and install it:
-   - Linux/macOS: `curl -fsSL https://pixi.sh/install.sh | bash`
-   - Windows: `powershell -ExecutionPolicy ByPass -c "irm -useb https://pixi.sh/install.ps1 | iex"`
-
-   Then use `~/.pixi/bin/pixi` for the rest of the session. If the user declines, explain how to install it and stop.
+2. If neither exists, do not install it yourself. Tell the user that pixi is needed (one binary in `~/.pixi`, no admin rights), point them to the installation instructions at https://pixi.sh, ask them to run `/visual-abstract` again once it is installed, and stop.
 3. Run every command through the plugin's environment, from the user's directory:
 
    ```bash
