@@ -8,20 +8,7 @@ Type `/visual-abstract` in any repository. Claude reads the project, proposes th
 
 ## Install
 
-In Claude Code:
-
-```
-/plugin install visual-abstract --marketplace sadda/visual-abstract
-```
-
-On Claude Code older than v2.1.275, add the marketplace first:
-
-```
-/plugin marketplace add sadda/visual-abstract
-/plugin install visual-abstract@visual-abstract
-```
-
-Type these commands in Claude Code started with `claude` in a terminal (VS Code's built-in terminal works too). The Claude chat panel of the VS Code extension does not support `/plugin`; there, run the same steps from a shell instead:
+Run in a shell:
 
 ```
 claude plugin marketplace add sadda/visual-abstract
