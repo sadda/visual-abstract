@@ -7,5 +7,14 @@
     "email": "lukas.adam.cr@gmail.com"
   },
   "license": "MIT",
-  "keywords": ["graphical-abstract", "visual-abstract", "poster", "figure", "svg", "typst", "figma"]
+  "keywords": ["graphical-abstract", "visual-abstract", "poster", "figure", "svg", "typst", "figma"],
+  "icon": "./.claude-plugin/icon.png",
+  "homepage": "https://github.com/sadda/visual-abstract",
+  "repository": "https://github.com/sadda/visual-abstract",
+  "documentationUrl": "https://github.com/sadda/visual-abstract#readme",
+  "supportUrl": "https://github.com/sadda/visual-abstract/issues",
+  "privacyPolicyUrl": "https://github.com/sadda/visual-abstract#privacy",
+  "network": {
+    "hosts": ["conda.anaconda.org", "repo.prefix.dev"]
+  }
 }

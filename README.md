@@ -48,6 +48,10 @@ You may want to check the examples in `projects/`.
 - **Claude checks its own output:** it renders the figure to an image, looks at it and fixes overflowing text, overlaps and alignment before showing it to you.
 - **Reproducible:** pinned tool versions and bundled fonts, so the same script gives the same figure on every machine.
 
+## Privacy
+
+The plugin collects no data and sends nothing about you or your project anywhere. Its only network access is pixi downloading the pinned open-source packages from conda-forge (`conda.anaconda.org`, `repo.prefix.dev`) when it sets up its environment. All files are created locally in your repository.
+
 ## Credits
 
 Lukáš Adam and Yoav Ram. MIT licence, see [LICENSE](LICENSE).
