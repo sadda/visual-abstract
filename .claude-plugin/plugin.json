@@ -1,0 +1,11 @@
+{
+  "name": "visual-abstract",
+  "version": "0.1.0",
+  "description": "Graphical abstracts drawn in Python (SVG/PDF) and conference posters in Typst, with optional final edits in Figma.",
+  "author": {
+    "name": "Lukáš Adam, Yoav Ram",
+    "email": "lukas.adam.cr@gmail.com"
+  },
+  "license": "MIT",
+  "keywords": ["graphical-abstract", "visual-abstract", "poster", "figure", "svg", "typst", "figma"]
+}

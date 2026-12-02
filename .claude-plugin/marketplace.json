@@ -1,0 +1,14 @@
+{
+  "name": "visual-abstract",
+  "owner": {
+    "name": "Lukáš Adam",
+    "email": "lukas.adam.cr@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "visual-abstract",
+      "source": "./",
+      "description": "Graphical abstracts drawn in Python (SVG/PDF) and conference posters in Typst, with optional final edits in Figma."
+    }
+  ]
+}
