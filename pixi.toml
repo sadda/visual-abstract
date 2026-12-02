@@ -13,8 +13,10 @@ typst = ">=0.15"
 pymupdf = "*"
 
 [activation.env]
-# rsvg-convert finds the bundled fonts (resources/fonts) in addition to the system ones
+# rsvg-convert finds the bundled fonts (resources/fonts) and a fonts/ folder in the current directory
 FONTCONFIG_FILE = "$PIXI_PROJECT_ROOT/resources/fonts/fonts.conf"
+# `import visual_abstract` works from any directory
+PYTHONPATH = "$PIXI_PROJECT_ROOT"
 
 [tasks]
 # Turtle re-identification pipeline (projects/turtle_re_id); needs ../turtle_re_id or TURTLE_DATA for the thumbnails

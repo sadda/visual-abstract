@@ -1,120 +1,45 @@
-# Visual abstracts and posters
+# Visual Abstract
 
-Tools for making graphical abstracts (drawn in Python as SVG/PDF) and conference posters (Typst, with optional final edits in Figma). Each abstract or poster lives in its own folder in `projects/`; shared code, templates and fonts live outside it.
+A [Claude Code](https://claude.com/claude-code) plugin that turns a repository, a paper or a project description into a **graphical abstract** or a **conference poster**.
 
-## Setup
+Type `/visual-abstract` in any repository. Claude reads the project, proposes the story of the figure, draws it, looks at the result and fixes what is off. You get an SVG and a PDF, together with the Python script that drew them, so the figure can be changed later by editing a line rather than redrawing it. It supports both graphical abstracts, banners or posters.
 
-Install [pixi](https://pixi.sh), then run from the repository root:
+![Turtle re-identification](docs/turtle_re_id.png)
 
-```bash
-pixi install          # Python 3.12, Pillow, librsvg, Typst, PyMuPDF
-pixi task list        # build tasks of the existing projects
+## Install
+
+In Claude Code:
+
+```
+/plugin marketplace add sadda/visual-abstract
+/plugin install visual-abstract@visual-abstract
 ```
 
-## Repository layout
+The drawing tools (Python, Typst, librsvg) run in their own environment managed by [pixi](https://pixi.sh). If pixi is missing, Claude asks once and installs it into your home folder; no admin rights are needed. The first run then takes about a minute to set up the environment, later runs start immediately.
 
-| Path | What it is |
-|---|---|
-| `projects/<name>/` | One abstract or poster: its script or `.typ` file, its figures/photos, and the outputs. |
-| `visual_abstract/` | Python drawing tools for abstracts (`svg.py`, `icons.py`, `layout.py`, `thumbnails.py`). |
-| `visual_abstract/tools/` | Helper scripts (PDF → SVG for Figma, cut a PDF region, extract images from a Figma export). |
-| `resources/templates/` | Poster template: `banner_themed_columns.typ` (Typst). |
-| `resources/fonts/` | Shared fonts (Inter). |
-| `pixi.toml` | Environment and build tasks. |
+## Use
 
-## Which route to choose
-
-| You want | Use | Example |
-|---|---|---|
-| A graphical abstract / schematic figure | Python + `visual_abstract` → SVG → PDF | `projects/turtle_re_id`, `projects/ai_kucharka` |
-| A poster | Typst + a template in `resources/templates/` → PDF, optionally → Figma | `projects/ai_match/poster.typ` |
-
-Start by copying the closest example project and editing it.
-
-## 1. Graphical abstract
-
-1. Create `projects/<name>/make_figure.py`:
-
-   ```python
-   import sys
-   from pathlib import Path
-
-   sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-
-   from visual_abstract.icons import matrix, photo_img
-   from visual_abstract.layout import card, panel
-   from visual_abstract.svg import arrow, rect, save, text
-
-   HERE = Path(__file__).parent
-
-   panel(20, 20, 400, 300, heading="Step 1")
-   text(40, 80, "Hello", size=20, weight="bold")
-   arrow(420, 170, 480, 170)
-   save(HERE / "figure.svg", 1000, 400)
-   ```
-
-2. Build: `python make_figure.py`, then `rsvg-convert -f pdf -o figure.pdf figure.svg`.
-3. Add both steps as tasks to `pixi.toml` with `cwd = "projects/<name>"` (see the `turtle-*` tasks).
-
-What the modules provide:
-
-- `svg.py` – primitives: `text`, `lines`, `rect`, `circle`, `ell`, `path`, `arrow`, `group`/`endgroup` (scaling), `save`.
-- `icons.py` – photo cards (`photo_img`), similarity `matrix`, `table`, `gauss`, `camera`, `home_range`, `nn`, `calendar`, `pin`.
-- `layout.py` – `panel`, `step_label`, `band_header`, `card`, `link`, `photo_row`.
-- `thumbnails.py` – Pillow helpers for photos: `cutout` (masked animal on black background), `crop_box`, `crop_to`.
-
-Text uses Helvetica Neue → Helvetica → Arial; on machines without Helvetica it may be slightly wider or narrower. Keep thumbnail generation in a separate `make_thumbnails.py` and commit the resulting `photos/`.
-
-## 2. Typst poster
-
-Create `projects/<name>/poster.typ` and compile from the repository root, using only the bundled fonts:
-
-```bash
-typst compile --root . --font-path resources/fonts --ignore-system-fonts projects/<name>/poster.typ
+```
+/visual-abstract
+/visual-abstract a poster for the ISMB conference, A0 portrait
+/visual-abstract a wide banner for the README
 ```
 
-Use `typst watch` with the same arguments for live recompiling. Paths starting with `/` are relative to the repository root, e.g. `#import "/resources/templates/banner_themed_columns.typ"`; other paths are relative to the `.typ` file, e.g. `image("figures/logo.png")`.
+The figure, its script and the sources are written into a `graphical_abstract/` folder of the current repository (or `poster/` for a poster).
 
-**`banner_themed_columns`** – light-blue banner, intro box, columns of sections under yellow theme labels (Inter):
+- **Graphical abstract** – a landscape figure of three to five steps: the problem, the method, the result. Drawn in Python as SVG, converted to PDF and PNG.
+- **Poster** – Typst on a poster template, A0 by default. For final touches by hand, Claude can also export an SVG with editable text for Figma.
 
-```typst
-#import "/resources/templates/banner_themed_columns.typ": highlight, poster, section, theme
+To use your own font, put its files into a `fonts/` folder of the repository and ask for it by name.
 
-#let left-column = [
-  #theme[Data]
-  #section([Heading], figure: image("figures/a.png"), side: "right")[Text ...]
-]
+You may want to check the examples in `projects/`.
 
-#show: poster.with(
-  title: [...],
-  authors: (("A. Author", (1,)), "B. Author"),
-  affiliations: ([University ...],),
-  logo: image("figures/logo.png"),
-  intro: [...],
-  columns: (left-column, right-column),
-  figure-width: 36%,
-)
-```
+## What makes the result good
 
-`highlight[...]` puts content into a green box. If a column is too long, compilation fails and says by how much.
+- **A tested toolkit instead of improvised drawing:** panels, cards, arrows, photo cards and icons with consistent spacing and typography.
+- **Claude checks its own output:** it renders the figure to an image, looks at it and fixes overflowing text, overlaps and alignment before showing it to you.
+- **Reproducible:** pinned tool versions and bundled fonts, so the same script gives the same figure on every machine.
 
-**Final edits in Figma:** compile with `--input justify=false`, then `python visual_abstract/tools/pdf_to_svg.py poster.pdf poster.svg` and drag the SVG into Figma (text stays editable). See the `poster-svg` task. Changes in Figma do not flow back to Typst.
+## Credits
 
-## Helper scripts (`visual_abstract/tools/`)
-
-| Script | Usage |
-|---|---|
-| `pdf_to_svg.py` | `python pdf_to_svg.py in.pdf out.svg` – SVG with editable text for Figma. |
-| `pdf_region.py` | `python pdf_region.py in.pdf out.pdf x0 y0 x1 y1 [--list-images] [--remove-images XREF,...]` – cut a vector region (pt, from top left). |
-| `figma_images.py` | `python figma_images.py export.svg out_dir/` – extract the cropped images from a Figma SVG export. |
-
-## Logos and fonts
-
-Put logos in the project folder next to its figures; prefer SVG/PDF over PNG. Fonts go into `resources/fonts/<family>/` with their licence.
-
-## What to ask authors for
-
-- Title, authors, affiliations, e-mails; the conference name, QR-code link and deadline.
-- Section texts in Word/Markdown, in order, marking what may be shortened.
-- Figures as SVG/PDF, or PNG/JPG at ≥150 dpi at printed size; tables as CSV/Excel; equations in LaTeX.
-- For a new template: the source (Figma SVG export with "Outline text" off), vector logos, fonts, and print requirements (size, bleed, margins).
+Lukáš Adam and Yoav Ram. MIT licence, see [LICENSE](LICENSE).
