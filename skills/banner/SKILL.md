@@ -25,7 +25,7 @@ Draw a wide banner (Python → SVG → PNG) for the user's project with the tool
 
 Read the README, the docs and the main entry points of the code. Then write the banner content: the project name, a one-line tagline, and 3–4 cards, each a label, a short title and one line, e.g. *Install → Load data → Train → Share*. Prefer the concrete objects of the project over generic boxes.
 
-Show the content to the user with the planned size (default 1500 × 400 px), and wait for confirmation or changes before drawing.
+Do not ask questions before the first draft. Use what the user said and defaults for the rest (1500 × 400 px), state the content and the size in one or two lines, and go on drawing right away. Changes come after the user has seen the banner.
 
 ## 3. Draw
 

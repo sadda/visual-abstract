@@ -23,9 +23,9 @@ Lay out a poster (Typst → PDF, optionally → SVG for Figma) for the user's pr
 
 ## 2. Understand the subject
 
-Read the paper, the README and existing figures. Then propose the poster outline: title, a two- or three-sentence introduction, and the sections per column grouped under theme labels, each with its figure and a key result. Read `reference.md` next to this file for what to ask the user for.
+Read the paper, the README and existing figures. Then write the poster outline: title, a two- or three-sentence introduction, and the sections per column grouped under theme labels, each with its figure and a key result.
 
-Show the outline to the user with the planned size (default A0 portrait), and wait for confirmation or changes before writing. Ask for logos, authors and affiliations rather than inventing them.
+Do not ask questions before the first draft. Use what the user said and defaults for the rest (A0 portrait), state the outline in a few lines, and go on writing right away. Take authors, affiliations and logos from the paper or the repository; where they are missing, put visible placeholders such as `[Author]` and `[Affiliation]` rather than inventing them. After the first draft, list the placeholders and what else from `reference.md` (next to this file) would improve the poster.
 
 ## 3. Write
 

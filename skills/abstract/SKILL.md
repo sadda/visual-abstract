@@ -25,7 +25,7 @@ Draw a graphical abstract (Python → SVG → PDF/PNG) for the user's project wi
 
 Read what the figure is about: the README, the paper or docs, the main entry points of the code, existing figures. Then write the story in 3–5 steps, each a short title and one line, e.g. *Data → Model → Matching → Result*. Prefer the concrete objects of the project (its data, its outputs, real numbers) over generic boxes.
 
-Show the story to the user with the planned size (default 1400 × 900 px, landscape), and wait for confirmation or changes before drawing. Ask only what you cannot infer, e.g. a journal's required size.
+Do not ask questions before the first draft. Use what the user said (size, focus, style) and defaults for the rest (1400 × 900 px, landscape), state the story and the size in one or two lines, and go on drawing right away. Changes come after the user has seen the figure.
 
 ## 3. Draw
 
