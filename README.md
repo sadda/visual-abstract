@@ -2,7 +2,7 @@
 
 A [Claude Code](https://claude.com/claude-code) plugin that turns a repository, a paper or a project description into a **graphical abstract** or a **conference poster**.
 
-Type `/visual-abstract` in any repository. Claude reads the project, proposes the story of the figure, draws it, looks at the result and fixes what is off. You get an SVG and a PDF, together with the Python script that drew them, so the figure can be changed later by editing a line rather than redrawing it. It supports both graphical abstracts, banners or posters.
+Type `/visual-abstract` in any repository. Claude reads the project, proposes the story of the figure, draws it, looks at the result and fixes what is off. You get an SVG and a PDF, together with the Python script that drew them, so the figure can be changed later by editing a line rather than redrawing it. It supports graphical abstracts, banners and posters.
 
 ![Turtle re-identification](projects/turtle_re_id/visual_abstract.png)
 
