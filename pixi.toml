@@ -33,3 +33,7 @@ poster-svg = "typst compile --root . --font-path resources/fonts --ignore-system
 # AI Kuchařka GitHub banner (projects/ai_kucharka)
 kucharka-svg = { cmd = "python make_banner.py", cwd = "projects/ai_kucharka" }
 kucharka-banner = { cmd = "rsvg-convert -f png -z 2 -o banner.png banner.svg", cwd = "projects/ai_kucharka", depends-on = ["kucharka-svg"] }
+
+# Visual Abstract README banner (projects/visual_abstract)
+banner-svg = { cmd = "python make_banner.py", cwd = "projects/visual_abstract" }
+banner = { cmd = "rsvg-convert -f png -z 2 -o banner.png banner.svg", cwd = "projects/visual_abstract", depends-on = ["banner-svg"] }

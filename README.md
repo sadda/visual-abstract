@@ -1,4 +1,4 @@
-# Visual Abstract
+![Visual Abstract](projects/visual_abstract/banner.png)
 
 A [Claude Code](https://claude.com/claude-code) plugin that turns a repository, a paper or a project description into a **graphical abstract** or a **conference poster**.
 
