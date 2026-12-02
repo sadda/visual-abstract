@@ -21,7 +21,14 @@ On Claude Code older than v2.1.275, add the marketplace first:
 /plugin install visual-abstract@visual-abstract
 ```
 
-This installs the plugin once for your account; `/visual-abstract` then works in every repository.
+Type these commands in Claude Code started with `claude` in a terminal (VS Code's built-in terminal works too). The Claude chat panel of the VS Code extension does not support `/plugin`; there, run the same steps from a shell instead:
+
+```
+claude plugin marketplace add sadda/visual-abstract
+claude plugin install visual-abstract@visual-abstract
+```
+
+This installs the plugin once for your account; `/visual-abstract` then works in every repository, in the terminal and in the VS Code extension (after reloading the window).
 
 The drawing tools (Python, Typst, librsvg) run in their own environment managed by [pixi](https://pixi.sh). If pixi is missing, Claude tells you how to install it; no admin rights are needed. The first run then takes about a minute to download the pinned packages from conda-forge, later runs start immediately. Nothing else is downloaded and no data leaves your machine.
 
