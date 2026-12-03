@@ -12,7 +12,14 @@ Draw a wide banner (Python → SVG → PNG) for the user's project with the tool
 ## 1. Setup
 
 1. Find pixi: `pixi` if `command -v pixi` succeeds, otherwise `~/.pixi/bin/pixi` if it exists.
-2. If neither exists, do not install it yourself. Tell the user that pixi is needed (one binary in `~/.pixi`, no admin rights), point them to the installation instructions at https://pixi.sh, ask them to run `/visual-abstract:banner` again once it is installed, and stop.
+2. If neither exists, do not install it yourself and do not read the project. Reply with exactly this message, with only the command for the user's system (Linux/macOS or Windows), and nothing before or after it:
+
+   > This needs [pixi](https://pixi.sh) (no admin rights). Install it, open a new terminal and run `/visual-abstract:banner` again:
+   >
+   > `curl -fsSL https://pixi.sh/install.sh | sh` (Linux/macOS)
+   > `powershell -ExecutionPolicy ByPass -c "irm -useb https://pixi.sh/install.ps1 | iex"` (Windows)
+
+   Then stop.
 3. Run every command through the plugin's environment, from the user's directory:
 
    ```bash
