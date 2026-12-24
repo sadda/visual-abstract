@@ -13,8 +13,8 @@ typst = ">=0.15"
 pymupdf = "*"
 
 [activation.env]
-# rsvg-convert finds the bundled fonts (resources/fonts) and a fonts/ folder in the current directory
-FONTCONFIG_FILE = "$PIXI_PROJECT_ROOT/resources/fonts/fonts.conf"
+# rsvg-convert finds the bundled fonts (visual_abstract/fonts) and a fonts/ folder in the current directory
+FONTCONFIG_FILE = "$PIXI_PROJECT_ROOT/visual_abstract/fonts/fonts.conf"
 # `import visual_abstract` works from any directory
 PYTHONPATH = "$PIXI_PROJECT_ROOT"
 
@@ -25,10 +25,10 @@ turtle-svg = { cmd = "python make_visual_abstract.py", cwd = "projects/turtle_re
 turtle-figure = { cmd = "rsvg-convert -f pdf -o visual_abstract.pdf visual_abstract.svg", cwd = "projects/turtle_re_id", depends-on = ["turtle-svg"] }
 
 # AI-match poster (projects/ai_match)
-# poster: Typst, original layout; compiled with the fonts in resources/fonts only, so it is the same on every machine
-poster = "typst compile --root . --font-path resources/fonts --ignore-system-fonts projects/ai_match/poster.typ projects/ai_match/poster.pdf"
+# poster: Typst, original layout; compiled with the fonts in visual_abstract/fonts only, so it is the same on every machine
+poster = "typst compile --root . --font-path visual_abstract/fonts --ignore-system-fonts projects/ai_match/poster.typ projects/ai_match/poster.pdf"
 # poster as SVG for final edits in Figma: text stays editable, justification off (re-justify in Figma if wanted)
-poster-svg = "typst compile --root . --font-path resources/fonts --ignore-system-fonts --input justify=false projects/ai_match/poster.typ projects/ai_match/poster_figma.pdf && python visual_abstract/tools/pdf_to_svg.py projects/ai_match/poster_figma.pdf projects/ai_match/poster.svg && rm projects/ai_match/poster_figma.pdf"
+poster-svg = "typst compile --root . --font-path visual_abstract/fonts --ignore-system-fonts --input justify=false projects/ai_match/poster.typ projects/ai_match/poster_figma.pdf && python visual_abstract/tools/pdf_to_svg.py projects/ai_match/poster_figma.pdf projects/ai_match/poster.svg && rm projects/ai_match/poster_figma.pdf"
 
 # AI Kuchařka GitHub banner (projects/ai_kucharka)
 kucharka-svg = { cmd = "python make_banner.py", cwd = "projects/ai_kucharka" }

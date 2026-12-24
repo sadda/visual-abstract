@@ -4,7 +4,7 @@
 //
 // The reference is A0 portrait (2384 x 3371 pt) with body text Inter 45.9 pt. All sizes below are relative to
 // the body text (em), and the body text scales with the page width, so any page size keeps the look.
-// Fonts: Inter, in resources/fonts/inter (compile from the repository root with --font-path resources/fonts).
+// Fonts: Inter, in visual_abstract/fonts/inter (compile from the repository root with --font-path visual_abstract/fonts).
 
 #let colors = (
   page: rgb("#F4F2E6"),

@@ -42,7 +42,7 @@ Do not ask questions before the first draft. Use what the user said and defaults
 4. Build from the user's repository root:
 
    ```bash
-   <pixi> run --manifest-path PLUGIN/pixi.toml typst compile --root . --font-path PLUGIN/resources/fonts --font-path fonts --ignore-system-fonts poster/poster.typ poster/poster.pdf
+   <pixi> run --manifest-path PLUGIN/pixi.toml typst compile --root . --font-path PLUGIN/visual_abstract/fonts --font-path fonts --ignore-system-fonts poster/poster.typ poster/poster.pdf
    ```
 
    A column that is too long fails the compilation with the overflow; shorten text or reduce `figure-width`.

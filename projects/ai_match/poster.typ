@@ -1,6 +1,6 @@
 // AI-match poster (Mediterranean Conference on Marine Turtles), rebuilt with the turtle-conference template.
 // Build from the repository root:
-//   typst compile --root . --font-path resources/fonts --ignore-system-fonts projects/ai_match/poster.typ
+//   typst compile --root . --font-path visual_abstract/fonts --ignore-system-fonts projects/ai_match/poster.typ
 
 #import "/resources/templates/banner_themed_columns.typ": highlight, poster, section, theme
 

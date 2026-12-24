@@ -1,11 +1,13 @@
-"""SVG drawing primitives for visual abstracts. Standard library only.
+"""SVG drawing primitives for visual abstracts. Standard library only, except save_png (resvg-py).
 
 Every drawing call appends an element to a module-level buffer; save() wraps it in an
-<svg> element of the given size and writes it.
+<svg> element of the given size and writes it; save_png() renders it to PNG with the bundled fonts.
 """
 
 import math
 from pathlib import Path
+
+FONTS = Path(__file__).parent / "fonts"
 
 FONT = "Helvetica Neue, Helvetica, Arial, sans-serif"
 
@@ -24,12 +26,24 @@ def reset() -> None:
     out.clear()
 
 
-def save(file: Path, w: float, h: float, bg: str = "white") -> None:
+def document(w: float, h: float, bg: str = "white") -> str:
     header = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
               f'width="{w}" height="{h}" viewBox="0 0 {w} {h}">')
     background = f'<rect x="0" y="0" width="{w}" height="{h}" fill="{bg}"/>'
     body = [header, background] + out + ["</svg>"]
-    Path(file).write_text("\n".join(body), encoding="utf-8")
+    return "\n".join(body)
+
+
+def save(file: Path, w: float, h: float, bg: str = "white") -> None:
+    Path(file).write_text(document(w, h, bg), encoding="utf-8")
+
+
+def save_png(file: Path, w: float, h: float, zoom: float = 2, bg: str = "white") -> None:
+    import resvg_py
+
+    svg = document(w, h, bg)
+    png = resvg_py.svg_to_bytes(svg_string=svg, zoom=zoom, font_dirs=[str(FONTS)])
+    Path(file).write_bytes(bytes(png))
 
 
 def esc(s: str) -> str:
