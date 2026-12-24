@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "visual-abstract"
+version = "0.2.1"
+description = "Graphical abstracts and banners drawn in Python as SVG."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Lukáš Adam", email = "lukas.adam.cr@gmail.com" },
+    { name = "Yoav Ram", email = "yoav@yoavram.com" },
+]
+requires-python = ">=3.10"
+dependencies = ["pillow", "resvg-py"]
+
+[project.optional-dependencies]
+pdf = ["pymupdf"]
+
+[project.urls]
+Homepage = "https://github.com/sadda/visual-abstract"
+
+[tool.setuptools.packages.find]
+include = ["visual_abstract*"]
+namespaces = true
+
+[tool.setuptools.package-data]
+visual_abstract = ["fonts/**/*"]
