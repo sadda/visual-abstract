@@ -34,7 +34,7 @@ KNOWN = ["t023", "t217", "t243", "t441"]
 
 # label, title, tag, description, icon, colour, background
 STEPS = [
-    ("1", "Detection", "automated", ["TurtleDetector finds the", "head and flippers in every", "photo."],
+    ("1", "Detection", "automated", ["TurtleDetector finds the", "head and flippers", "in every photo."],
      icon_detection, AUTO, AUTOBG),
     ("2", "Re-identification", "automated", ["Body parts are matched", "separately; the best part", "ranks candidates."],
      icon_reid, AUTO, AUTOBG),

@@ -42,7 +42,8 @@ def save_png(file: Path, w: float, h: float, zoom: float = 2, bg: str = "white")
     import resvg_py
 
     svg = document(w, h, bg)
-    png = resvg_py.svg_to_bytes(svg_string=svg, zoom=zoom, font_dirs=[str(FONTS)])
+    # The default font stack can reach sans-serif on machines without Helvetica or Arial.
+    png = resvg_py.svg_to_bytes(svg_string=svg, zoom=zoom, font_dirs=[str(FONTS)], sans_serif_family="Inter")
     Path(file).write_bytes(bytes(png))
 
 
