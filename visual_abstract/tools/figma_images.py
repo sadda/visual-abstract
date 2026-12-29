@@ -12,6 +12,7 @@ import io
 import json
 import re
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from PIL import Image
@@ -24,7 +25,8 @@ def slug(name: str) -> str:
 
 def parse_transform(transform: str) -> tuple[float, float, float, float]:
     """Scale and offset (a, d, e, f) of a scale(...) or diagonal matrix(...) transform."""
-    numbers = [float(v) for v in re.findall(r"-?[\d.]+(?:e-?\d+)?", transform)]
+    transform = transform.strip()
+    numbers = [float(v) for v in re.findall(r"-?[\d.]+(?:[eE][+-]?\d+)?", transform)]
     if transform.startswith("scale"):
         sx = numbers[0]
         sy = numbers[1] if len(numbers) > 1 else sx
@@ -33,23 +35,36 @@ def parse_transform(transform: str) -> tuple[float, float, float, float]:
     return a, d, e, f
 
 
+def href(element: ET.Element) -> str:
+    return element.get("href", element.get("{http://www.w3.org/1999/xlink}href", ""))
+
+
 def main(svg_file: Path, out_dir: Path) -> None:
-    svg = svg_file.read_text(encoding="utf-8")
+    svg = ET.parse(svg_file)
     images = {}
-    for m in re.finditer(r'<image id="([^"]*)"[^>]*?xlink:href="data:image/(\w+);base64,([^"]*)"', svg):
-        images[m.group(1)] = (m.group(2), m.group(3))
+    for image in svg.findall(".//{*}image[@id]"):
+        match = re.fullmatch(r"data:image/(\w+);base64,(.*)", href(image), re.DOTALL)
+        if match:
+            images[image.attrib["id"]] = match.groups()
     patterns = {}
-    for m in re.finditer(r'<pattern id="([^"]*)"[^>]*>\s*<use xlink:href="#([^"]*)" transform="([^"]*)"', svg):
-        patterns[m.group(1)] = (m.group(2), m.group(3))
+    for pattern in svg.findall(".//{*}pattern[@id]"):
+        use = pattern.find("{*}use[@transform]")
+        if use is None or not href(use).startswith("#"):
+            continue
+        image_id = href(use)[1:]
+        if image_id in images:
+            patterns[f"url(#{pattern.attrib['id']})"] = (image_id, use.attrib["transform"])
 
     out_dir.mkdir(parents=True, exist_ok=True)
     placements = []
     names = set()
-    for m in re.finditer(r"<rect ([^>]*fill=\"url\(#(pattern[^)]*)\)\"[^>]*)>", svg):
-        attrs = m.group(1)
-        layer = re.search(r'id="([^"]*)"', attrs).group(1)
-        box = {k: float(re.search(rf' {k}="([^"]*)"', attrs).group(1)) for k in ["x", "y", "width", "height"]}
-        image_id, transform = patterns[m.group(2)]
+    for rect in svg.findall(".//{*}rect"):
+        fill = rect.get("fill", "")
+        if fill not in patterns:
+            continue
+        layer = rect.get("id", "")
+        box = {k: float(rect.get(k, "0")) for k in ["x", "y", "width", "height"]}
+        image_id, transform = patterns[fill]
         fmt, data = images[image_id]
         im = Image.open(io.BytesIO(base64.b64decode(data)))
         a, d, e, f = parse_transform(transform)
